@@ -175,10 +175,15 @@ class ContributionFilter(filters.FilterSet):
     def contribution_type_filter(self, qs, name, value):
         value = value.upper()
         if value == CONVERSATION:
-            qs = qs.filter(content_type__model="rhcommentmodel").prefetch_related(
-                "item__thread",
-                "item__thread__content_object",
-                "item__thread__content_object__unified_document",
+            qs = (
+                qs.filter(content_type__model="rhcommentmodel")
+                .exclude(rh_comment__bounties__isnull=False)
+                .exclude(rh_comment__bounty_solution__isnull=False)
+                .prefetch_related(
+                    "item__thread",
+                    "item__thread__content_object",
+                    "item__thread__content_object__unified_document",
+                )
             )
         elif value == ARTICLE:
             qs = qs.filter(
