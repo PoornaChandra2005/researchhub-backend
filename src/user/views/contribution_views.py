@@ -116,6 +116,7 @@ class ContributionViewSet(viewsets.ReadOnlyModelViewSet):
                     "first_name",
                     "last_name",
                     "author_profile",
+                    "is_official_account",
                 ]
             },
             "rep_dbs_get_unified_document": {"_exclude_fields": "__all__"},

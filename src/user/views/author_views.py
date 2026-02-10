@@ -513,7 +513,7 @@ class AuthorViewSet(viewsets.ModelViewSet, FollowViewActionMixin):
                     "was_edited",
                 ]
             },
-            "rep_dbs_get_created_by": {"_include_fields": ["author_profile", "id"]},
+            "rep_dbs_get_created_by": {"_include_fields": ["author_profile", "id", "is_official_account"]},
             "doc_duds_get_hubs": {
                 "_include_fields": [
                     "name",

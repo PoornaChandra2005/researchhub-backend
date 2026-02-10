@@ -302,7 +302,7 @@ class ResearchhubUnifiedDocumentViewSet(ModelViewSet):
                     "last_name",
                 ]
             },
-            "rep_dbs_get_created_by": {"_include_fields": ("author_profile", "id")},
+            "rep_dbs_get_created_by": {"_include_fields": ("author_profile", "id", "is_official_account")},
             "usr_dus_get_author_profile": {
                 "_include_fields": [
                     "id",

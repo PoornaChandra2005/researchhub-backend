@@ -756,7 +756,7 @@ class PaperViewSet(
                 ]
             },
             "pap_dps_get_purchases": {"_include_fields": ["amount", "user"]},
-            "rep_dbs_get_created_by": {"_include_fields": ["author_profile", "id"]},
+            "rep_dbs_get_created_by": {"_include_fields": ["author_profile", "id", "is_official_account"]},
             "pch_dps_get_user": {
                 "_include_fields": [
                     "id",

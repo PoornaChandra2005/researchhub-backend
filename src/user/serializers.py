@@ -453,6 +453,7 @@ class UserSerializer(ModelSerializer):
             "has_seen_first_coin_modal",
             "has_seen_orcid_connect_modal",
             "is_suspended",
+            "is_official_account",
             "probable_spammer",
             "is_verified",
             "moderator",
@@ -709,6 +710,7 @@ class DynamicUserSerializer(DynamicModelFieldSerializer):
     class Meta:
         model = User
         exclude = ("password",)
+        extra_fields = ("is_official_account",)
 
     def get_author_profile(self, user):
         context = self.context
